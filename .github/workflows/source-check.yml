@@ -1,0 +1,28 @@
+name: Source package check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check original web project
+        run: |
+          test -f package.json
+          test -f "src/app/(home)/page.tsx"
+      - name: Check Xbox port scaffold
+        run: |
+          test -f XBOX360_XSDK/README.md
+          test -f XBOX360_XSDK/src/main.cpp
+          test -f XBOX360_XSDK/PORTING_CHECKLIST.md
+      - name: Package source files
+        run: |
+          zip -r youtube360-source.zip . -x ".git/*" "node_modules/*"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: youtube360-source
+          path: youtube360-source.zip
