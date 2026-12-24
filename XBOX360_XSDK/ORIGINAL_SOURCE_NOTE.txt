@@ -1,0 +1,2 @@
+O conteúdo original recebido foi mantido em youtube-clone-main, exceto pelos arquivos novos adicionados em XBOX360_XSDK/ e .github/workflows/.
+Nenhum arquivo existente foi editado ou substituído.
