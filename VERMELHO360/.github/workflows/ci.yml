@@ -3,18 +3,19 @@ on:
   push:
   pull_request:
   workflow_dispatch:
-
 jobs:
-  validate-web:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate project files
-        run: |
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --check server.js
+      - run: node --check web/app.js
+      - run: |
           test -s web/index.html
           test -s web/style.css
-          test -s web/app.js
-          test -s server/server.js
-          test -s server/package.json
+          test -s web/config.js
           test -s assets/vermelho360-logo.png
-          echo "VERMELHO360 web prototype files are present."
+          test -s xbox360/src/main.cpp

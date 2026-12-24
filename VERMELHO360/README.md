@@ -1,76 +1,58 @@
-# VERMELHO360
+# VERMELHO360 — versão 0.2
 
-Projeto independente de interface de vídeo para Xbox 360 RGH/JTAG e navegador de desenvolvimento.
+Aplicativo independente de vídeo para Xbox 360 RGH/JTAG, com interface TV e integração de conta Google pelo fluxo oficial OAuth para TVs e dispositivos com entrada limitada.
 
-> **Estado:** protótipo funcional de interface + base nativa experimental. Este ZIP não contém `default.xex` nem afirma ter login oficial do YouTube, upload real ou acesso garantido aos serviços do Google.
+## Recursos implementados
+- Identidade visual e logotipo enviados pelo usuário.
+- Interface TV com menu lateral e navegação.
+- Autorização real Google/YouTube por código de dispositivo (sem digitar senha no console).
+- Carregamento da identidade do canal autorizado (`channels.list mine=true`).
+- Inscrições (`subscriptions.list mine=true`).
+- Playlists próprias (`playlists.list mine=true`).
+- Vídeos curtidos, quando disponibilizados à conta pela API (`playlistItems.list` com playlist `LL`).
+- Atualização de access token em memória usando refresh token.
+- Logout e sessão de backend em memória.
+- Indicação explícita das limitações da API.
 
-## O que já existe
-- Interface web responsiva inspirada em aplicativos de TV: menu lateral, início, explorar, inscrições, biblioteca e pesquisa.
-- Identidade visual VERMELHO360 com a logomarca fornecida.
-- Modal HTML5 demonstrativo; a origem de mídia e a reprodução ainda não estão implementadas.
-- Cartões de demonstração e navegação por controle/teclado.
-- Tela de conta demonstrativa (não autentica em Google/YouTube).
-- Esqueleto C++ para iniciar um aplicativo nativo Xbox 360.
-- Workflow de CI que valida os arquivos do protótipo.
+## Limitações importantes
+- O histórico privado de visualização não é disponibilizado pelo YouTube Data API v3. A interface explica essa limitação e não tenta ler cookies ou raspar a conta.
+- A playlist "Assistir mais tarde" não é exposta de forma geral pela API pública; ela não é simulada.
+- Os recursos são de leitura. Upload, likes, comentários e alterações de conta não estão implementados nesta versão.
+- A conta e tokens ficam apenas na memória do processo Node; reiniciar o servidor encerra a sessão e exige nova autorização. Não há armazenamento persistente de tokens.
+- A interface web é um protótipo navegável; não é um XEX e não contém um player nativo Xbox 360.
+- O acesso a vídeos e recursos depende das permissões, elegibilidade, cotas e políticas do Google/YouTube.
 
-## Estrutura
-```text
-VERMELHO360/
-├── assets/vermelho360-logo.png
-├── web/
-│   ├── index.html
-│   ├── style.css
-│   └── app.js
-├── server/                 # OAuth Google + YouTube Data API v3
-│   ├── package.json
-│   ├── server.js
-│   ├── .env.example
-│   └── SECURITY.md
-├── xbox360/
-│   └── src/main.cpp
-├── .github/workflows/ci.yml
-├── LICENSE
-└── README.md
-```
+## Configuração da conta Google
+1. No [Google Cloud Console](https://console.cloud.google.com/), crie um projeto e habilite **YouTube Data API v3**.
+2. Na área de credenciais, crie um OAuth Client do tipo **TVs and Limited Input devices**.
+3. Configure a tela de consentimento OAuth e os usuários de teste, se o projeto estiver em modo de teste.
+4. Copie o Client ID para a variável `GOOGLE_CLIENT_ID` no ambiente do servidor (ou preencha `web/config.js` apenas para exibição/configuração; o backend usa a variável de ambiente).
+5. Execute com Node.js 20 ou superior:
+   ```bash
+   npm start
+   ```
+6. Abra o endereço do servidor. Selecione **Conectar Google**, gere o código e autorize em outro dispositivo na página indicada.
 
-## Testar no celular
-Abra `web/index.html` no navegador ou publique a pasta `web/` como GitHub Pages.
+O fluxo de TV/dispositivo limitado usa os escopos `youtube.readonly`, `openid`, `email` e `profile`. A senha Google nunca é solicitada pelo VERMELHO360.
+
+## Testar no GitHub Codespaces
+- Envie o repositório ao GitHub.
+- Abra Codespaces, configure `GOOGLE_CLIENT_ID` em Secrets/Environment.
+- Execute `npm start`.
+- Abra a porta 3000 pelo painel Ports. Use HTTPS do Codespaces para o fluxo de autorização.
 
 ## Xbox 360
-O diretório `xbox360/` é apenas uma base inicial. Para gerar um XEX é necessário configurar um ambiente Xbox 360 compatível e suas dependências de desenvolvimento. O workflow público deste repositório **não** inventa nem baixa XDK/XSDK proprietário. Não existe compilação XEX automática pronta neste primeiro pacote.
+`xbox360/src/main.cpp` continua sendo um ponto de entrada nativo experimental. A interface web/backend não é automaticamente executável no Xbox 360. Para um XEX, ainda é necessário integrar a UI e a camada de rede nativas, implementar armazenamento seguro adequado ao console, integrar decodificação de vídeo e compilar em ambiente Xbox 360 compatível.
 
-O `main.cpp` é um ponto de partida nativo; a interface HTML não roda automaticamente no dashboard Xbox 360. A integração do frontend com uma UI nativa e um backend ainda precisa ser implementada e testada em console real.
+## Referências técnicas
+- [Google OAuth para TVs e dispositivos com entrada limitada](https://developers.google.com/identity/protocols/oauth2/limited-input-device)
+- [YouTube Data API — autorização](https://developers.google.com/youtube/data/guides/authentication)
+- [YouTube Data API — subscriptions.list](https://developers.google.com/youtube/data/reference/rest/v3/subscriptions/list)
+- [Tube360](https://github.com/revive360/tube360) e [NewTube](https://github.com/sebbz360/NewTube) foram consultados como referências de produto. Este repositório não redistribui seus arquivos-fonte; respeite as respectivas licenças.
 
-## Conta Google/YouTube (OAuth real preparado)
-A versão 2 inclui backend Express com fluxo OAuth 2.0 Authorization Code, validação de `state`, escopo `youtube.readonly`, sessão e endpoints para:
-- Perfil/canal (`channels.list` com `mine=true`)
-- Inscrições (`subscriptions.list` com `mine=true`)
-- Playlists próprias (`playlists.list` com `mine=true`)
-- Itens de playlist (`playlistItems.list`)
+## CI
+GitHub Actions valida a presença dos arquivos principais. A compilação XEX ainda não está configurada.
 
-### Configuração
-1. Crie um projeto no Google Cloud e ative YouTube Data API v3.
-2. Configure a tela de consentimento OAuth e crie um cliente OAuth do tipo Web application.
-3. Adicione `http://localhost:3000/auth/google/callback` como URI de redirecionamento autorizado para teste local.
-4. Copie `server/.env.example` para `server/.env` e preencha as credenciais. Nunca publique `.env`.
-5. No terminal: `cd server && npm install && npm start`.
-6. Abra `http://localhost:3000` e escolha **Conectar YouTube**.
 
-O login só funcionará depois de configurar credenciais OAuth válidas, ativar a API e configurar os domínios/URIs autorizados. Em produção, use HTTPS e um session store persistente; o MemoryStore padrão é somente para desenvolvimento.
-
-### Limites da API
-A API oficial não fornece acesso geral ao histórico privado de exibição nem garante acesso à playlist especial "Assistir mais tarde". O pacote não simula esses dados. Comentários, likes e upload também não estão implementados nesta versão; exigem escopos adicionais e telas/rotas próprias.
-
-## Referências e atribuição
-Este projeto foi escrito de forma independente. Usa ideias gerais de navegação de apps de TV e player de vídeo, sem copiar arquivos-fonte, marcas, contas, credenciais ou serviços privados de outros projetos.
-- Tube360: https://github.com/revive360/tube360
-- NewTube: https://github.com/sebbz360/NewTube
-
-Verifique as licenças dos projetos de referência antes de reutilizar qualquer arquivo deles. O Tube360 atual declara PolyForm Strict 1.0.0, com restrições a modificações e redistribuição.
-
-## Próximas etapas técnicas
-1. Definir a arquitetura nativa (renderização, rede, áudio e decodificação).
-2. Integrar um backend próprio e autenticação autorizada.
-3. Implementar catálogo e APIs de conteúdo permitidas.
-4. Integrar um player nativo compatível com codecs suportados no Xbox 360.
-5. Configurar compilação no ambiente Xbox 360 e testar em hardware real.
+## Nota sobre `xtl.h` e `main.cpp`
+`xbox360/src/main.cpp` contém o loop inicial da aplicação e pontos de integração para gráficos, controle, rede e áudio. O arquivo `xbox360/include/xtl.h` é **somente um shim de compatibilidade para validar a sintaxe em computadores comuns**. Ele não é o header oficial da Microsoft e não substitui o SDK. Para compilar um XEX, defina `_XBOX` e use o `xtl.h` genuíno fornecido pelo ambiente Xbox 360 autorizado.

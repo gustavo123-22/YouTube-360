@@ -1,64 +1,62 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080808">
-  <title>VERMELHO360</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080808"><base href="/web/"><title>VERMELHO360</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <button class="icon-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
-    <a class="brand" href="#" data-page="Início"><img src="../assets/vermelho360-logo.png" alt="VERMELHO360"></a>
-    <form id="searchForm" class="search"><input id="searchInput" placeholder="Pesquisar vídeos" autocomplete="off"><button>⌕</button></form>
-    <button class="account" id="accountBtn">Conectar YouTube</button>
-  </header>
-  <aside id="sidebar" class="sidebar">
-    <button class="nav active" data-page="Início">⌂ <span>Início</span></button>
-    <button class="nav" data-page="Explorar">▦ <span>Explorar</span></button>
-    <button class="nav" data-page="Inscrições">▤ <span>Inscrições</span></button>
-    <hr>
-    <button class="nav" data-page="Biblioteca">▣ <span>Biblioteca</span></button>
-    <button class="nav" data-page="Histórico">◷ <span>Histórico</span></button>
-    <button class="nav" data-page="Assistir mais tarde">◴ <span>Assistir mais tarde</span></button>
-    <div class="side-note">VERMELHO360<br><small>Protótipo independente</small></div>
-  </aside>
-  <main id="main">
-    <div class="chips" id="chips">
-      <button class="chip selected" data-filter="Todos">Todos</button>
-      <button class="chip" data-filter="Jogos">Jogos</button>
-      <button class="chip" data-filter="Música">Música</button>
-      <button class="chip" data-filter="Tecnologia">Tecnologia</button>
-      <button class="chip" data-filter="Ao vivo">Ao vivo</button>
-    </div>
-    <section class="welcome">
-      <div><p class="eyebrow">SEU UNIVERSO DE VÍDEOS</p><h1 id="pageTitle">Início</h1><p>Uma experiência de vídeo feita para a sala de estar.</p></div>
-      <img src="../assets/vermelho360-logo.png" alt="" class="hero-logo">
-    </section>
-    <section id="videoGrid" class="video-grid" aria-live="polite"></section>
-    <section id="accountPanel" class="account-panel" hidden>
-      <div class="account-panel-head"><div><p class="eyebrow">CONTA CONECTADA</p><h2 id="channelName">Minha conta</h2><p id="channelStats" class="meta"></p></div><button id="logoutBtn" class="outline-btn">Desconectar</button></div>
-      <div class="account-tabs">
-        <button class="account-tab selected" data-account-tab="subscriptions">Inscrições</button>
-        <button class="account-tab" data-account-tab="playlists">Playlists</button>
-      </div>
-      <div id="accountData" class="account-data">Conecte sua conta para carregar seus dados.</div>
-    </section>
-  </main>
-  <dialog id="playerDialog">
-    <div class="player-head"><strong id="playerTitle">Reproduzindo</strong><button id="closePlayer">✕</button></div>
-    <video id="videoPlayer" controls playsinline></video>
-    <p class="player-help">Demonstração: selecione um arquivo de vídeo compatível no dispositivo.</p>
-  </dialog>
-  <dialog id="accountDialog">
-    <button class="dialog-close" id="closeAccount">✕</button>
-    <h2>Conectar conta YouTube</h2>
-    <p>Entre pela página oficial do Google. O VERMELHO360 nunca pede sua senha.</p>
-    <p class="muted">Será solicitado acesso de leitura aos dados permitidos da sua conta do YouTube.</p>
-    <a class="primary login-link" href="/auth/google">Continuar com Google</a>
-    <p id="accountStatus" class="muted">É necessário configurar o OAuth no servidor antes do primeiro login.</p>
-  </dialog>
-  <script src="app.js"></script>
-</body>
-</html>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+  <a class="brand" href="#" data-page="Início"><img src="../assets/vermelho360-logo.png" alt="VERMELHO360"></a>
+  <form id="searchForm" class="search"><input id="searchInput" placeholder="Pesquisar vídeos"><button>⌕</button></form>
+  <button class="account" id="accountBtn">Conectar Google</button>
+</header>
+<aside id="sidebar" class="sidebar">
+  <button class="nav active" data-page="Início">⌂ <span>Início</span></button>
+  <button class="nav" data-page="Explorar">▦ <span>Explorar</span></button>
+  <button class="nav" data-page="Inscrições">▤ <span>Inscrições</span></button>
+  <hr>
+  <button class="nav" data-page="Biblioteca">▣ <span>Biblioteca</span></button>
+  <button class="nav" data-page="Playlists">▤ <span>Playlists</span></button>
+  <button class="nav" data-page="Vídeos curtidos">♥ <span>Vídeos curtidos</span></button>
+  <button class="nav" data-page="Histórico">◷ <span>Histórico</span></button>
+  <button class="nav" data-page="Perfil">● <span>Meu perfil</span></button>
+  <div class="side-note">VERMELHO360<br><small>Cliente independente</small></div>
+</aside>
+<main id="main">
+  <div class="chips" id="chips">
+    <button class="chip selected" data-filter="Todos">Todos</button>
+    <button class="chip" data-filter="Jogos">Jogos</button>
+    <button class="chip" data-filter="Música">Música</button>
+    <button class="chip" data-filter="Tecnologia">Tecnologia</button>
+  </div>
+  <section class="welcome">
+    <div><p class="eyebrow">SEU UNIVERSO DE VÍDEOS</p><h1 id="pageTitle">Início</h1>
+    <p id="pageDescription">Conecte sua conta Google para carregar seus dados autorizados.</p></div>
+    <img src="../assets/vermelho360-logo.png" alt="" class="hero-logo">
+  </section>
+  <section id="accountSummary" class="account-summary hidden"></section>
+  <section id="videoGrid" class="video-grid" aria-live="polite"></section>
+  <section id="resourceList" class="resource-list" aria-live="polite"></section>
+</main>
+<dialog id="playerDialog">
+  <div class="player-head"><strong id="playerTitle">Reproduzindo</strong><button id="closePlayer">✕</button></div>
+  <video id="videoPlayer" controls playsinline></video>
+  <p class="player-help">Para reproduzir, use um endereço direto de mídia compatível ou implemente o player nativo do Xbox 360.</p>
+</dialog>
+<dialog id="accountDialog">
+  <button class="dialog-close" id="closeAccount">✕</button>
+  <h2>Conectar conta Google</h2>
+  <p>O VERMELHO360 usa a autorização oficial para TV/dispositivos com entrada limitada. Você faz login no celular; o console nunca pede sua senha.</p>
+  <div id="authStartArea"><button class="primary" id="startAuth">Gerar código de acesso</button></div>
+  <div id="authCodeArea" class="hidden">
+    <p>Abra <a id="verifyLink" href="https://www.google.com/device" target="_blank" rel="noopener">google.com/device</a> no celular e informe:</p>
+    <div class="user-code" id="userCode">--------</div>
+    <p id="authStatus" class="muted">Aguardando autorização...</p>
+    <button class="secondary" id="cancelAuth">Cancelar</button>
+  </div>
+  <p class="muted" id="authError"></p>
+</dialog>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>

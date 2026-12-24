@@ -1,0 +1,12 @@
+{
+  "name": "vermelho360",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Cliente independente de v\u00eddeo para Xbox 360 e navegador",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
