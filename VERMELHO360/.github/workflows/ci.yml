@@ -1,0 +1,20 @@
+name: VERMELHO360 CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate-web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate project files
+        run: |
+          test -s web/index.html
+          test -s web/style.css
+          test -s web/app.js
+          test -s server/server.js
+          test -s server/package.json
+          test -s assets/vermelho360-logo.png
+          echo "VERMELHO360 web prototype files are present."
